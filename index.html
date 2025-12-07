@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تسجيل الدخول - أرقام للخدمات المحاسبية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .login-container {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            border: 1px solid #e2e8f0;
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        @media (min-width: 768px) {
+            .login-container {
+                grid-template-columns: 5fr 4fr;
+            }
+        }
+        .input {
+            @apply w-full border border-gray-300 rounded-xl px-4 py-3 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all;
+        }
+        .btn-primary {
+            @apply w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-xl hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center gap-2;
+        }
+        .info-panel {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+        .user-type-selector {
+            @apply flex gap-2 mb-6;
+        }
+        .user-type-selector input[type="radio"] {
+            @apply hidden;
+        }
+        .user-type-selector label {
+            @apply flex-1 text-center border border-gray-300 rounded-xl px-4 py-3 cursor-pointer transition-all duration-200 font-medium;
+        }
+        .user-type-selector input[type="radio"]:checked + label {
+            @apply bg-blue-600 text-white border-blue-600 shadow-md;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="login-container">
+        <!-- Right Panel: Login Form -->
+        <div class="p-8 sm:p-12">
+            <div class="mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="bg-blue-100 p-3 rounded-xl"><i class="fas fa-briefcase text-2xl text-blue-600"></i></div>
+                    <h1 class="text-2xl font-bold text-gray-900">أرقام للخدمات المحاسبية</h1>
+                </div>
+                <p class="text-gray-600">أهلاً بعودتك! الرجاء تسجيل الدخول للمتابعة.</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="user-type-selector">
+                    <div>
+                        <input type="radio" id="userTypeAdmin" name="userType" value="admin" checked>
+                        <label for="userTypeAdmin"><i class="fas fa-user-cog mr-1"></i> مدير النظام</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="userTypeClient" name="userType" value="client">
+                        <label for="userTypeClient"><i class="fas fa-user-tie mr-1"></i> عميل</label>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="username" class="block text-gray-700 text-sm font-bold mb-2">اسم المستخدم أو البريد الإلكتروني</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <input id="username" class="input pr-10" type="text" placeholder="ادخل اسم المستخدم" required>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 text-sm font-bold mb-2">كلمة المرور</label>
+                    <div class="relative">
+                         <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input id="password" class="input pr-10" type="password" placeholder="ادخل كلمة المرور" required>
+                    </div>
+                </div>
+                <p id="errorMessage" class="text-red-500 text-center text-sm mb-4"></p>
+                <div class="flex items-center justify-between">
+                    <button class="btn-primary" type="submit">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>تسجيل الدخول</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Left Panel: Info -->
+        <div class="info-panel p-8 sm:p-12 flex-col justify-center hidden md:flex">
+            <div class="mb-6">
+                <i class="fas fa-rocket text-5xl text-blue-300"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-3">برنامج وخدمة في آن واحد</h2>
+            <p class="text-blue-200 mb-6">نقدم لك القوة المزدوجة: نظام محاسبي سحابي متكامل، وفريق من المحاسبين الخبراء لإدارة حساباتك.</p>
+            <div class="space-y-4">
+                <div class="flex items-start gap-3">
+                    <i class="fas fa-check-circle mt-1 text-green-300"></i>
+                    <div>
+                        <h3 class="font-bold">برنامج محاسبي متكامل</h3>
+                        <p class="text-sm text-blue-200">فواتير، قيود، تقارير، ومخزون. كل ما تحتاجه في مكان واحد.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fas fa-check-circle mt-1 text-green-300"></i>
+                    <div>
+                        <h3 class="font-bold">محاسب شخصي مخصص</h3>
+                        <p class="text-sm text-blue-200">محاسب خبير يتابع أعمالك، يراجع قيودك، ويجهز تقاريرك.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fas fa-check-circle mt-1 text-green-300"></i>
+                    <div>
+                        <h3 class="font-bold">تقارير مالية دقيقة</h3>
+                        <p class="text-sm text-blue-200">احصل على رؤية واضحة لأداء شركتك لاتخاذ قرارات أفضل.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const userType = document.querySelector('input[name="userType"]:checked').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            // بيانات الدخول الصحيحة (للتجربة فقط)
+            if (userType === 'admin' && username === 'admin' && password === 'admin') {
+                errorMessage.textContent = '';
+                sessionStorage.setItem('userType', 'admin'); // تخزين نوع المستخدم
+                window.location.href = 'phh.html'; // توجيه المدير للصفحة الرئيسية
+            } else if (userType === 'client' && username === 'client' && password === 'client') {
+                errorMessage.textContent = '';
+                sessionStorage.setItem('userType', 'client'); // تخزين نوع المستخدم
+                window.location.href = 'phh.html'; // توجيه العميل لنفس الصفحة الرئيسية
+            } else if (userType === 'client' && username === 'admin' && password === 'admin') {
+                errorMessage.textContent = 'بيانات دخول المدير لا تصلح للدخول كعميل.';
+            } else {
+                errorMessage.textContent = 'اسم المستخدم أو كلمة المرور أو نوع الحساب غير صحيح.';
+            }
+        });
+    </script>
+
+</body>
+</html>
